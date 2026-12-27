@@ -1,0 +1,82 @@
+id	claim	kind	source	match	how
+ncap_lga3	3 seconds	external	https://cdn.euroncap.com/cars/assets/Euro_NCAP_Protocol_Safe_Driving_Driver_Engagement_v1_2_ebce03a443.pdf	-	Driver Engagement v1.2 section 1.2.1: a long glance of 3 to 4 s (docs/thresholds.md)
+ncap_lga4	4 seconds	external	https://cdn.euroncap.com/cars/assets/Euro_NCAP_Protocol_Safe_Driving_Driver_Engagement_v1_2_ebce03a443.pdf	-	Driver Engagement v1.2 section 1.2.1
+ncap_ms1	1 seconds	external	https://cdn.euroncap.com/cars/assets/Euro_NCAP_Protocol_Safe_Driving_Driver_Engagement_v1_2_ebce03a443.pdf	-	Driver Engagement v1.2 section 1.3.3: a microsleep of 1 to 2 s
+ncap_ms2	2 seconds	external	https://cdn.euroncap.com/cars/assets/Euro_NCAP_Protocol_Safe_Driving_Driver_Engagement_v1_2_ebce03a443.pdf	-	Driver Engagement v1.2 section 1.3.3
+dmd_eyes_acc	98.8%	measured	results/dmd/tuned/summary.json	"accuracy": 0.9876	eval_dmd_all.py --only '^(?!gA_)' with the tuned set (dmd_results.sh)
+microsleep_s	1.5 s	config	scripts/driver_state.py	microsleep_s: float = 1.5	the microsleep threshold
+unresp_s	6.0 s	config	scripts/driver_state.py	unresponsive_eyes_s: float = 6.0	eyes closed this long: unresponsive
+phone_s	10 s	config	scripts/driver_state.py	phone_accum_s: float = 10.0	phone in view this long
+phone_win	30 s	config	scripts/driver_state.py	phone_window_s: float = 30.0	within this window
+disk	6 GB	derived	results/setup/disk.log	-	image 3.99 GB + samples 0.72 GB = 4.7 GB measured, plus room for Pillow, test videos and results
+img	4.0 GB	measured	results/setup/disk.log	qimsdk-python:latest 3.99GB	docker image ls on the board, 2026-12-15
+samples	0.7 GB	derived	results/setup/disk.log	-	du -sb ~/Downloads/qimsdk_samples: 723,739,370 bytes = 0.72 GB, 2026-12-15
+basis	212 KB	derived	-	-	944 + 178,832 + 31,952 bytes for meanFace, shapeBasis and blendShape .npy from AI Hub's public assets = 211,728 bytes
+npu_ms	9.15 ms	derived	results/bench/bench_log.csv	-	sum of the four npu rows at the default clock: 1.769 + 0.598 + 1.646 + 5.135 = 9.148 (bench_models.py)
+cpu_ms	86.26 ms	derived	results/bench/bench_log.csv	-	sum of the four cpu rows, 8 threads: 6.128 + 1.055 + 39.38 + 39.697 = 86.26 (bench_models.py)
+cam_fps	30 FPS	estimate	-	-	a common camera frame rate, for comparison only
+face_min	211 px	measured	results/bench/diff_npu.csv	210.6	smallest face_h on the 6 s clip
+face_max	297 px	derived	results/bench/diff_npu.csv	-	largest face_h on the 6 s clip is 296.5, rounded half up
+lm_mean	5.1 px	measured	results/bench/diff_compare.txt	landmarks     mean 5.10 px	compare_backends.py, NPU vs CPU; written by compare_backends.py, rechecked from diff_npu.csv and diff_cpu.csv on 2026-12-15
+eye_line	0.5	config	scripts/driver_state.py	eye_closed_p: float = 0.5	the eye-closed line
+eye_diff	11 frames	measured	results/bench/diff_compare.txt	differs on 11 of 144 frames	compare_backends.py; written by compare_backends.py, rechecked from diff_npu.csv and diff_cpu.csv on 2026-12-15
+eye_agree	133 of 144	derived	results/bench/diff_compare.txt	-	144 frames minus the 11 that differ
+dis_lo	0.30	measured	results/bench/diff_compare.txt	109 0.299	lowest score among the 11 disagreements; written by compare_backends.py, rechecked from diff_npu.csv and diff_cpu.csv on 2026-12-15
+dis_hi	0.74	measured	results/bench/diff_compare.txt	77 0.457 0.742	highest score among the 11 disagreements; written by compare_backends.py, rechecked from diff_npu.csv and diff_cpu.csv on 2026-12-15
+dmd_h	2 h	derived	results/dmd/tuned/summary.json	-	43.37 + 76.4 + 39.39 minutes = 159.2 min = 2 h 39 min
+dmd_min	39 min	derived	results/dmd/tuned/summary.json	-	43.37 + 76.4 + 39.39 minutes = 159.2 min = 2 h 39 min
+grace	0.2 s	config	scripts/dmd_results.sh	eye_grace_s=0.2	the tuned set
+up	20°	config	scripts/dmd_results.sh	eye_pitch_gate_up_deg=20	the tuned set
+dmd_n	57,397 held-out frames	derived	results/dmd/tuned/summary.json	-	eyes tp + fp + fn + tn = 7028 + 125 + 584 + 49660
+dmd_rec	92.3%	measured	results/dmd/tuned/summary.json	"recall": 0.9232	eval_dmd_all.py, tuned
+acc_lo	0.94	measured	results/dmd/tuned/sessions.csv	0.9377	lowest eyes_acc of a drowsiness session (gZ-37)
+rec_lo	0.51	measured	results/dmd/tuned/sessions.csv	0.5072	gZ-37's eyes_recall
+ms_ship	30 of 68	derived	results/dmd/shipped/summary.json	-	alerts.microsleep: "events": 68, "fired": 30 (eval_dmd_all.py, shipped thresholds)
+ms_tuned	38 of 68	derived	results/dmd/tuned/summary.json	-	alerts.microsleep: "events": 68, "fired": 38 (tuned)
+dist	24 of 63	derived	results/dmd/tuned/summary.json	-	alerts.distraction: "events": 63, "fired": 24; the same in shipped/summary.json
+phone	38 of 78	derived	results/dmd/tuned/summary.json	-	alerts.phone: "events": 78, "fired": 38; the same in shipped/summary.json
+lat_ms	1.44 s	measured	results/dmd/tuned/summary.json	"latency_median_s": 1.44	microsleep median latency
+lat_d	3.25 s	measured	results/dmd/tuned/summary.json	"latency_median_s": 3.245	distraction median latency
+lat_p	11.4 s	measured	results/dmd/tuned/summary.json	"latency_median_s": 11.375	phone median latency
+gate8	8°	config	scripts/driver_state.py	eye_pitch_gate_deg: float = 8.0	the downward head limit
+cone	25°	config	scripts/driver_state.py	yaw_cone_deg: float = 25.0	the road cone
+ph_prec	0.995	measured	results/dmd/tuned/summary.json	"precision": 0.9949	phone per frame
+ph_rec	59%	measured	results/dmd/tuned/summary.json	"recall": 0.5923	phone per frame
+hours	1.9 hours	measured	results/dmd/pitch_sweep.csv	1.93	no_drowsiness_hours
+fms	17 microsleep alerts	measured	results/dmd/tuned/summary.json	"unverified_microsleep": 17	tuned
+fdist	45 distraction alerts	measured	results/dmd/tuned/summary.json	"distraction": 45	tuned
+ge_lo	29°	measured	results/dmd/ge28_false_distraction.csv	29.1 to 58.2	dmd_audit.py: median yaw over the 3 s before each false alert
+ge_hi	58°	measured	results/dmd/ge28_false_distraction.csv	29.1 to 58.2	dmd_audit.py
+v6	48°	measured	results/dmd/ge28_false_distraction.csv	47.6	dmd_audit.py: largest yaw in the failures video's window
+sess_min	6.8-minute	measured	results/dmd/shipped/sessions.csv	gC_13_s2_0304T1011,6.84	the session of the driver without glasses
+eyes_av	64%	measured	results/dmd/tuned/sessions.csv	0.6447	eyes_available_rate, gZ_33_s2_0408T0959 (clear glasses), tuned
+time	1 hour	estimate	-	-	downloads plus Steps 1 to 4; not timed with a reader
+clip_eye	0.99	derived	results/paint/board/sleepy_frames.csv	-	the score is 0.9998; the GIF cuts the score off after two digits, never rounds it up; frame 64 of the clip
+clip_alert	1.54 s	derived	results/paint/board/sleepy_events.jsonl	-	14.4583 - 0.0833 - 10.8333 s of calibration = 3.542 s into the clip, minus 2.00 s, where the lids are shut by eye (results/paint/marks.md)
+s_alert	14.46 s	measured	results/setup/readme-walk.log	14.46 s  ALERT microsleep	dms_app.py on samples/sleepy.mp4, 2026-12-26 (results/setup/readme-walk.log)
+s_alert1	13.96 s	derived	samples/sleepy_frames.csv	-	replay.py samples/sleepy_frames.csv --set microsleep_s=1.0
+still	14.9 s	config	results/paint/board/sleepy_frames.csv	14.9	the time of the frame in results/visuals/app-microsleep.jpg, as its own clock shows
+still2	15.2 s	config	results/paint/board/phone2_frames.csv	15.2	the time of the frame in results/visuals/app-phone.jpg, as its own clock shows
+still2p	4 of 10	derived	results/paint/board/phone2_frames.csv	-	the seconds of phone in view so far, rounded, as the app's own panel shows them in results/visuals/app-phone.jpg
+pipe_fps	129.5 frames	derived	results/bench/pipeline.txt	-	mean of the three one-core runs: (129.3 + 129.8 + 129.3) / 3 = 129.47 (dms_app.py, governor performance)
+runs	50 times	config	scripts/bench_models.py	runs=50	bench_models.py default
+pruns	3 times	derived	results/bench/pipeline.txt	-	three one-core runs in the file
+gate16d	16°	measured	results/dmd/pitch_sweep.csv	16,67,55	a gate in the sweep
+gate4	4°	measured	results/dmd/pitch_sweep.csv	4,67,28	a gate in the sweep
+gate12	12°	measured	results/dmd/pitch_sweep.csv	12,67,49	a gate in the sweep
+r4	42%	measured	results/dmd/pitch_sweep.csv	0.4179	recall at 4°
+r8	57%	measured	results/dmd/pitch_sweep.csv	0.5672	recall at 8°
+r12	73%	measured	results/dmd/pitch_sweep.csv	0.7313	recall at 12°
+r16	82%	measured	results/dmd/pitch_sweep.csv	0.8209	recall at 16° and 20°
+fms_s	12 microsleep alerts	measured	results/dmd/shipped/summary.json	"unverified_microsleep": 12	shipped
+p_alert	14.88 s	derived	samples/phone_events.jsonl	-	14.875, dms_app.py on samples/phone.mp4, 2026-12-27
+bob	5.78 px	measured	results/paint/board/phone2_steady.txt	5.78 px	steady.py, mark M6
+bob_max	3 px	config	results/paint/marks.md	3 px or less	mark M6
+rules_rec	57%	measured	results/dmd/shipped/summary.json	"recall": 0.5688	eyes_rules, shipped: closed-eye frames that still count after the head, sunglasses and smoothing rules
+sweep_n	67 events	measured	results/dmd/pitch_sweep.csv	8,67,38	closures of 1.5 s or more in the sweep
+runs2	50 runs	config	scripts/bench_models.py	runs=50	bench_models.py default
+eyes_av_s	40%	measured	results/dmd/shipped/sessions.csv	0.4008	eyes_available_rate, gZ_33_s2_0408T0959 (clear glasses), shipped
+bare_s	32%	measured	results/dmd/shipped/sessions.csv	0.3184	eyes_available_rate, gC_13_s2_0304T1011 (DMD: glasses false), shipped
+bare_t	55%	measured	results/dmd/tuned/sessions.csv	0.5514	the same session, tuned
+unresp	24 times	measured	results/dmd/shipped/alert_counts.csv	all,159.16,107,44,0,24,38,586,7	dmd_count_alerts.py: unresponsive; 7 of them on the road
+notvis	586 times	measured	results/dmd/shipped/alert_counts.csv	586,7,	dmd_count_alerts.py: eyes_unavailable

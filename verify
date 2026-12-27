@@ -1,0 +1,35 @@
+#!/bin/bash
+# ./verify: the project's pass/fail check. The parts run side by side; a part's output shows only its last lines, or all of it if it fails.
+#   ./verify          tests, replay of the two samples, and the author's own prose, picture, brand and claims checks (skipped where those tools are missing)
+#   ./verify --board  also runs the per-frame pipeline on the IQ-9075 (take the board first:
+#                     board lock iq9075) and checks every frame carries all four models' output
+set -uo pipefail
+cd "$(dirname "$0")"; PY=$PWD/.venv/bin/python; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; bad=0; names=(); pids=()
+[ -x "$PY" ] || { echo "make the venv: uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt" >&2; exit 1; }
+part() { local n=$1; shift; "$@" > "$T/$n" 2>&1 & names+=("$n"); pids+=($!); }
+own() { if command -v "$1" > /dev/null; then "$@"; else echo "skipped: $1 is a tool of the author's own"; fi; }
+samples() {   # each sample raises its alert, and only that
+  local x; for x in "sleepy microsleep" "phone distraction"; do set -- $x
+    [ "$("$PY" scripts/replay.py "samples/$1_frames.csv" /dev/null | grep -cE "^ +[0-9.]+ s  ")" = 1 ] && "$PY" scripts/replay.py "samples/$1_frames.csv" /dev/null | grep "s  $2" || { echo "samples/$1 must raise $2 and nothing else"; return 1; }
+  done; }
+on_board() {
+  rsync -a scripts configs models assets samples iq9075:projects/dragonwing-driver-monitoring/ && ssh iq9075 'cd ~/projects/dragonwing-driver-monitoring && docker exec -w /home/qimsdk/dms dms21 \
+    python3 scripts/dms_frames.py samples/sleepy.mp4 /tmp/verify.csv 2>&1 | grep -a "FPS" &&
+    docker exec dms21 python3 -c "
+import csv; r=list(csv.DictReader(open(\"/tmp/verify.csv\")))
+n=len(r); full=sum(1 for x in r if x[\"face\"]==\"1\" and x[\"lx67\"] and x[\"eye_closed_p\"])
+print(f\"{full}/{n} frames with face, 68 landmarks and eye state\"); assert n==404 and full==n"'; }
+part tests "$PY" -m pytest -q tests
+part samples samples
+part prose own check-prose README.md docs/thresholds.md
+part visuals own check-visuals README.md
+part claims own check-claims
+find images media results/visuals -type f ! -path "*/checks/*" ! -path "*/assets/*" ! -path "*/storyboard/*" ! -path "*/launch/*" ! -name "*.md" ! -name shots.json ! -name ".*" | sort > "$T/list"
+if command -v check-brand > /dev/null; then      # the corner mark on every picture, and the brand's rules: four lists at a time
+  for i in 0 1 2 3; do part "brand$i" bash -c 'check-brand --strict $(awk "NR % 4 == '$i'" "$0") | grep -v "^SKIP"; exit ${PIPESTATUS[0]}' "$T/list"; done
+fi
+[ "${1:-}" = "--board" ] && part board on_board
+for k in "${!pids[@]}"; do
+  if wait "${pids[$k]}"; then echo "ok    ${names[$k]}: $(tail -1 "$T/${names[$k]}")"; else bad=1; echo "FAIL  ${names[$k]}"; cat "$T/${names[$k]}"; fi
+done
+[ $bad = 0 ] && echo "verify: OK"; exit $bad

@@ -1,0 +1,37 @@
+# internal working files (never public)
+AGENTS.md
+CLAUDE.md
+PLAN.md
+NOTES.md
+HANDOFF.md
+SHOTLIST.md
+.claude/
+# environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+# big or licensed data stays in ~/Datasets
+data/
+datasets/
+refs/
+test-data/
+models/
+results/bench/pipe/*_frames.csv
+results/bench/pipe/*.mp4
+
+# Rendered media: videos go to a GitHub release, not git history
+media/**/*.mp4
+media/**/checks/
+# the diagram's raw shots before the corner mark (render.py adds it into images/)
+results/brand_frames/
+results/paint/board/*.mp4
+
+# the launch kit and covers stay local
+media/launch/
+media/launch.md
+media/storyboard/
+media/thumbs/
+media/*.png
+results/paint/spend.tsv

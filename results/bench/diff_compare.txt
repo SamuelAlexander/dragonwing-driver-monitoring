@@ -1,0 +1,28 @@
+frames 144, face in both 144, face in one only 0
+face_x        |NPU-CPU| mean 1.768 px  p90 6.590  max 22.700
+face_y        |NPU-CPU| mean 1.760 px  p90 7.170  max 21.400
+face_w        |NPU-CPU| mean 2.087 px  p90 14.300  max 43.000
+pitch_deg     |NPU-CPU| mean 0.810 deg  p90 5.300  max 5.300
+yaw_deg       |NPU-CPU| mean 0.588 deg  p90 5.290  max 5.300
+eye_closed_p  |NPU-CPU| mean 0.068   p90 0.206  max 0.363
+sunglasses_p  |NPU-CPU| mean 0.000   p90 0.000  max 0.031
+eye state (p > 0.5) differs on 11 of 144 frames
+landmarks     mean 5.10 px  p90 10.11 px
+alerts NPU: []
+alerts CPU: []
+
+# eye-state disagreements: frame, NPU p, CPU p
+    45 0.559 0.383
+    48 0.383 0.593
+    50 0.466 0.601
+    51 0.517 0.449
+    52 0.483 0.664
+    76 0.299 0.551
+    77 0.457 0.742
+   103 0.466 0.617
+   105 0.359 0.559
+   106 0.375 0.534
+   109 0.299 0.526
+# decision states with calib_s=2 (NPU): off_road frames 0, eyes_closed frames 68, alerts []
+# decision states with calib_s=2 (CPU): off_road frames 0, eyes_closed frames 78, alerts [('microsleep', 3.58)]
+# per-frame decision state differs: off_road 0, eyes_closed 14 of 144 frames

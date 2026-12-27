@@ -1,0 +1,29 @@
+Inspected all 144 frames (24 fps, 6.0 s, 1280×720) of [clip.mp4].
+
+### Checklist
+
+1. **Same person from start to end:** **PASS — 99%**
+   Same driver throughout (0.0s–6.0s): facial geometry, skin spots/freckles, hairline, ears, blue shirt, and seatbelt stay consistent across every frame.
+2. **Nobody else, inside or outside the car:** **PASS — 98%**
+   The visible rear and front passenger areas are empty; only trees, foliage, sky, and distant blurred roadside shapes appear through the side and rear windows. (2% residual uncertainty only because distant outdoor areas are bright and motion-blurred.)
+3. **No extra, missing, merged, or badly bent finger, hand, or limb:** **PASS — 92%**
+   Only his right hand enters frame (0.8s–6.0s), showing three visible digits in a plausible grip: thumb along the left edge of the phone, index finger diagonally across the back, and middle fingertip peeking past the lower-right edge (ring and pinky naturally occluded behind the steering wheel rim). No extra, missing, merged, or broken-looking joints appear, though the grip is stiff and slightly soft-focused.
+4. **No readable word, number, logo, or brand anywhere:** **PASS — 95%**
+   The phone back, steering wheel rim, blue shirt, and B-pillar/interior trim are unbranded. A tiny faint glass-certification etching appears in the lower-left corner of the right window glass (0.0s–6.0s), but it is only ~15–20 px tall and blurred/garbled—no readable letters, numbers, or recognizable logo.
+
+---
+
+### Unnatural or Suspicious Details (by second)
+
+- **0.0s–6.0s — Completely locked cabin and zero road vibration:** Despite trees rushing rapidly past the side window, the camera, steering wheel, seats, seatbelt, and driver's torso show no suspension bounce, road shake, or steering input at all.
+- **0.0s–6.0s — Unchanging cabin lighting:** Dense green trees pass directly across the bright right-side window nine times, yet the lighting on the driver's face, shirt, and headrest stays completely flat with no moving shadows or flicker.
+- **0.0s–6.0s — Window speed/parallax mismatch:** Tall foreground trees sweep quickly past the front-right and rear-right quarter windows, while the distant green bushes visible in the gaps of the front-right window and the treeline/poles in the rear windshield barely move or recede.
+- **0.0s–6.0s — Shimmering glass-etching artifact:** The faint, illegible glass marking at the bottom-left of the right window fluctuates subtly in contrast and sharpness as foliage passes behind it (most visible around **1.7s–1.8s** and **5.4s–5.7s**).
+- **0.2s–6.0s — Repetitive looping roadside trees:** Nearly identical green trees sweep across the right-side window on a metronomic ~0.65–0.70 s cycle (peaking around **0.3s, 1.0s, 1.7s, 2.4s, 3.1s, 3.8s, 4.5s, 5.1s, and 5.8s**).
+- **0.4s–0.6s — Abrupt blink:** At **0.46s** the eyelids snap shut in a single frame with no intermediate closing frame, then reopen slightly unevenly around **0.54s**.
+- **0.8s–1.0s — Mechanically stiff phone raise:** The phone and right hand rise quickly from behind the steering wheel (~0.17 s) and lock to a dead stop around **1.0s** with almost no settle, while his right shoulder and shirt sleeve barely move.
+- **1.0s–6.0s — Rigid, lifeless phone grip:** His thumb stays parked on the outer edge and his index finger stays fixed diagonally across the back of the phone for five seconds with zero tapping, scrolling, or finger movement; after he looks back up at the road (**5.5s–6.0s**), he keeps holding the phone frozen in the exact same spot.
+- **1.3s–5.2s — Statue-like stillness while staring at the phone:** For nearly four seconds his head, face, shoulders, hand, and phone are eerily frozen, with no eye saccades/reading motion and no micro-expressions.
+- **3.0s–3.1s — Isolated partial blink:** His eyelids droop nearly shut and reopen while the rest of his face, eyebrows, and head stay completely static.
+- **5.2s–5.5s — Heavy-lidded gaze return:** As he lifts his head back toward the road, his eyes stay nearly shut (**5.3s–5.4s**) and briefly show an uncanny, half-lidded upward roll at **5.42s** before settling back into the exact same blank neutral stare (**5.5s–6.0s**).
+

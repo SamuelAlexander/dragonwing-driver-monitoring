@@ -1,0 +1,13 @@
+started dms21; enter with: docker exec -it dms21 bash
+== keyboards in the container:
+ls: cannot access '/dev/input': No such file or directory
+== docker exec -w /home/qimsdk/dms dms21 python3 scripts/dms_app.py samples/sleepy.mp4 results/sleepy --mqtt 127.0.0.1
+   14.46 s  ALERT microsleep
+samples/sleepy.mp4: 404 frames, 5.23 s, 77.3 FPS end to end (governor schedutil), overlay render 2.6 ms/frame, 1 alerts -> results/sleepy/sleepy.mp4
+== docker exec -w /home/qimsdk/dms dms21 python3 scripts/dms_app.py samples/phone.mp4 results/phone --mqtt 127.0.0.1
+   14.88 s  ALERT distraction
+samples/phone.mp4: 396 frames, 4.64 s, 85.4 FPS end to end (governor schedutil), overlay render 2.8 ms/frame, 1 alerts -> results/phone/phone.mp4
+== mosquitto_sub -h 127.0.0.1 -t driver/# -v
+driver/alert {"t": 14.458, "alert": "microsleep", "text": "Microsleep"}
+driver/alert {"t": 14.875, "alert": "distraction", "text": "Eyes on the road"}
+schedutil

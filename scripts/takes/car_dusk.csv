@@ -1,0 +1,12 @@
+id,kind,hold_s,prompt,expect
+calib,calibrate,10,"Hands on the wheel. Look at the road ahead and hold still.",none
+talk1,talk,15,"Keep watching the road and talk to an imaginary passenger.",none
+ms1,eyes_closed,2.5,"Close your eyes until the low beep.",microsleep
+ld_win1,head_away,5,"Turn your head to the driver side window.",long_distraction
+mirror_rear,glance,1.5,"Quick check of the rear view mirror.",none
+sl1,eyes_closed,7,"Close your eyes for a long time, until the low beep.",sleep+unresponsive
+ph_ear1,phone_ear,15,"Phone to your ear, talk until the low beep.",phone
+ld_radio1,head_away,5,"Look at the radio and stay there.",long_distraction
+cluster,glance,1,"Glance down at the speedometer.",none
+ph_lap1,phone_lap,15,"Phone in your lap, read it until the low beep.",phone
+end,end,0,"End of the dusk take. Stop recording.",none

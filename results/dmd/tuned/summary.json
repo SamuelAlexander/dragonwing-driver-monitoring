@@ -1,0 +1,128 @@
+{
+ "dataset": "DMD (Vicomtech), 2026 public RGB release, face camera; CC BY-NC-ND 4.0",
+ "drivers": 12,
+ "sessions": {
+  "s5": {
+   "sessions": 14,
+   "minutes": 43.36999999999999
+  },
+  "s2": {
+   "sessions": 10,
+   "minutes": 76.4
+  },
+  "s1": {
+   "sessions": 10,
+   "minutes": 39.39
+  }
+ },
+ "per_frame": {
+  "eyes": {
+   "tp": 7028,
+   "fp": 125,
+   "fn": 584,
+   "tn": 49660,
+   "precision": 0.9825248147630364,
+   "recall": 0.9232790331056226,
+   "accuracy": 0.9876474380194087
+  },
+  "eyes_rules": {
+   "tp": 4905,
+   "fp": 46,
+   "fn": 2712,
+   "tn": 49741,
+   "precision": 0.9907089476873359,
+   "recall": 0.6439543127215439,
+   "accuracy": 0.9519545676259494
+  },
+  "road": {
+   "tp": 21022,
+   "fp": 25751,
+   "fn": 19032,
+   "tn": 134763,
+   "precision": 0.44944733072499093,
+   "recall": 0.5248414640235682,
+   "accuracy": 0.7767191177057158
+  },
+  "phone": {
+   "tp": 42974,
+   "fp": 219,
+   "fn": 29574,
+   "tn": 74857,
+   "precision": 0.9949297339846734,
+   "recall": 0.5923526492804764,
+   "accuracy": 0.7981832222402861
+  },
+  "yawn": {
+   "tp": 3225,
+   "fp": 16,
+   "fn": 7928,
+   "tn": 66114,
+   "precision": 0.9950632520826905,
+   "recall": 0.28915986730027793,
+   "accuracy": 0.897208959279531
+  }
+ },
+ "alerts": {
+  "microsleep": {
+   "events": 68,
+   "fired": 38,
+   "latency_median_s": 1.44,
+   "latency_p90_s": 1.8220000000000005
+  },
+  "distraction": {
+   "events": 63,
+   "fired": 24,
+   "latency_median_s": 3.245,
+   "latency_p90_s": 3.7979999999999996
+  },
+  "phone": {
+   "events": 78,
+   "fired": 38,
+   "latency_median_s": 11.375,
+   "latency_p90_s": 16.523000000000007
+  }
+ },
+ "false_alerts": {
+  "distraction": 45,
+  "unverified_distraction": 5,
+  "unverified_microsleep": 17
+ },
+ "eyes_unavailable_sessions": [
+  "gC_13_s2_0304T1011",
+  "gC_13_s5_0312T1003",
+  "gF_23_s2_0304T1609",
+  "gZ_33_s1_0408T1008",
+  "gZ_33_s2_0408T0959"
+ ],
+ "config": {
+  "long_distraction_s": 3.0,
+  "microsleep_s": 1.5,
+  "sleep_s": 3.0,
+  "unresponsive_eyes_s": 6.0,
+  "unresponsive_after_warning_s": 3.0,
+  "phone_window_s": 30.0,
+  "phone_accum_s": 10.0,
+  "calib_s": 10.0,
+  "yaw_cone_deg": 25.0,
+  "pitch_down_deg": 20.0,
+  "pitch_up_deg": 20.0,
+  "pose_median_frames": 5,
+  "eye_closed_p": 0.5,
+  "eye_pitch_gate_deg": 8.0,
+  "eye_pitch_gate_up_deg": 20.0,
+  "eye_abs_yaw_deg": 30.0,
+  "eye_median_frames": 3,
+  "eye_grace_s": 0.2,
+  "away_grace_s": 0.2,
+  "sunglasses_p": 0.5,
+  "sunglasses_on_s": 3.0,
+  "phone_conf": 35.0,
+  "perclos_window_s": 60.0
+ },
+ "overrides": [
+  "eye_grace_s=0.2",
+  "sunglasses_on_s=3.0",
+  "eye_pitch_gate_up_deg=20"
+ ],
+ "only": "^(?!gA_)"
+}

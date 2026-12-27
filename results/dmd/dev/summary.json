@@ -1,0 +1,110 @@
+{
+ "dataset": "DMD (Vicomtech), 2026 public RGB release, face camera; CC BY-NC-ND 4.0",
+ "drivers": 2,
+ "sessions": {
+  "s5": {
+   "sessions": 2,
+   "minutes": 6.029999999999999
+  }
+ },
+ "per_frame": {
+  "eyes": {
+   "tp": 1159,
+   "fp": 9,
+   "fn": 51,
+   "tn": 6679,
+   "precision": 0.9922945205479452,
+   "recall": 0.9578512396694215,
+   "accuracy": 0.992403140035452
+  },
+  "eyes_rules": {
+   "tp": 1115,
+   "fp": 4,
+   "fn": 95,
+   "tn": 6684,
+   "precision": 0.9964253798033958,
+   "recall": 0.9214876033057852,
+   "accuracy": 0.9874651810584958
+  },
+  "road": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": null,
+   "recall": null,
+   "accuracy": 0.0
+  },
+  "phone": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": null,
+   "recall": null,
+   "accuracy": 0.0
+  },
+  "yawn": {
+   "tp": 423,
+   "fp": 0,
+   "fn": 850,
+   "tn": 9494,
+   "precision": 1.0,
+   "recall": 0.3322859387274156,
+   "accuracy": 0.9210550756942509
+  }
+ },
+ "alerts": {
+  "microsleep": {
+   "events": 6,
+   "fired": 3,
+   "latency_median_s": 1.48,
+   "latency_p90_s": 1.8319999999999999
+  },
+  "distraction": {
+   "events": 0,
+   "fired": 0,
+   "latency_median_s": null,
+   "latency_p90_s": null
+  },
+  "phone": {
+   "events": 0,
+   "fired": 0,
+   "latency_median_s": null,
+   "latency_p90_s": null
+  }
+ },
+ "false_alerts": {},
+ "eyes_unavailable_sessions": [],
+ "config": {
+  "long_distraction_s": 3.0,
+  "microsleep_s": 1.5,
+  "sleep_s": 3.0,
+  "unresponsive_eyes_s": 6.0,
+  "unresponsive_after_warning_s": 3.0,
+  "phone_window_s": 30.0,
+  "phone_accum_s": 10.0,
+  "calib_s": 10.0,
+  "yaw_cone_deg": 25.0,
+  "pitch_down_deg": 20.0,
+  "pitch_up_deg": 20.0,
+  "pose_median_frames": 5,
+  "eye_closed_p": 0.5,
+  "eye_pitch_gate_deg": 8.0,
+  "eye_pitch_gate_up_deg": 20.0,
+  "eye_abs_yaw_deg": 30.0,
+  "eye_median_frames": 3,
+  "eye_grace_s": 0.2,
+  "away_grace_s": 0.2,
+  "sunglasses_p": 0.5,
+  "sunglasses_on_s": 3.0,
+  "phone_conf": 35.0,
+  "perclos_window_s": 60.0
+ },
+ "overrides": [
+  "eye_grace_s=0.2",
+  "sunglasses_on_s=3.0",
+  "eye_pitch_gate_up_deg=20"
+ ],
+ "only": "^gA_"
+}

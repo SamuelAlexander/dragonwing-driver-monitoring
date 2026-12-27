@@ -1,0 +1,4 @@
+100,325,340,560: 5.37 px at worst, weakest match 0.66
+890,280,930,420: 5.78 px at worst, weakest match 0.56
+1040,480,1270,600: 5.69 px at worst, weakest match 0.34
+300,60,760,130: 5.61 px at worst, weakest match 0.52

@@ -1,0 +1,8 @@
+# rules of 9 Dec (1d42151, before the head-pose gates), calib_s=2
+NPU: eyes_closed frames 68, alerts []
+CPU: eyes_closed frames 78, alerts [('microsleep', 3.58)]
+eyes_closed 14 of 144 frames differ
+# today's rules, calib_s=2
+NPU: eyes_closed frames 0, alerts []
+CPU: eyes_closed frames 0, alerts []
+eyes_closed 0 of 144 frames differ

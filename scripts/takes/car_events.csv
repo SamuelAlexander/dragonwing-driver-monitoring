@@ -1,0 +1,25 @@
+id,kind,hold_s,prompt,expect
+calib,calibrate,10,"Hands on the wheel. Look at the road ahead and hold still.",none
+ms1,eyes_closed,2.5,"Close your eyes until the low beep.",microsleep
+ld_win1,head_away,5,"Turn your head to the driver side window.",long_distraction
+sl1,eyes_closed,7,"Close your eyes for a long time, until the low beep.",sleep+unresponsive
+ld_pwin1,head_away,5,"Turn your head to the passenger side window.",long_distraction
+ph_ear1,phone_ear,15,"Phone to your ear, talk until the low beep.",phone
+ld_mirror1,head_away,5,"Look at the rear view mirror and stay there.",long_distraction
+ld_radio1,head_away,5,"Look at the radio and stay there.",long_distraction
+yawn1,yawn,4,"A big yawn.",yawn
+ph_lap1,phone_lap,15,"Phone in your lap, read it until the low beep.",phone
+ld_foot1,head_away,5,"Lean over and reach for the passenger footwell.",long_distraction
+ms2,eyes_closed,2.5,"Close your eyes until the low beep.",microsleep
+ph_wheel1,phone_wheel,15,"Hold the phone on top of the wheel and read it.",phone
+yawn2,yawn,4,"Another big yawn.",yawn
+ld_win2,head_away,5,"Driver side window again.",long_distraction
+sl2,eyes_closed,7,"Close your eyes for a long time, until the low beep.",sleep+unresponsive
+ld_pwin2,head_away,5,"Passenger side window again.",long_distraction
+ph_ear2,phone_ear,15,"Phone to your ear again.",phone
+ld_mirror2,head_away,5,"Rear view mirror again, and stay.",long_distraction
+ph_lap2,phone_lap,15,"Phone in your lap again.",phone
+yawn3,yawn,4,"One more yawn.",yawn
+ld_radio2,head_away,5,"The radio again, and stay.",long_distraction
+ld_foot2,head_away,5,"Reach for the passenger footwell again.",long_distraction
+end,end,0,"End of the events take. Stop recording.",none

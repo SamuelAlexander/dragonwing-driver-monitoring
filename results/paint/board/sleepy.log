@@ -1,0 +1,3 @@
+   14.46 s  ALERT microsleep
+test-data/sleepy.mp4: 404 frames, 4.75 s, 85.1 FPS end to end (governor schedutil), overlay render 2.7 ms/frame, 1 alerts -> results/paint/sleepy.mp4
+YOLOX labels (boxes over all frames): chair 689, person 404, car 294

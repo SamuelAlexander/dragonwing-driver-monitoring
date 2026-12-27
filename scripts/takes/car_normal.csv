@@ -1,0 +1,12 @@
+id,kind,hold_s,prompt,expect
+calib,calibrate,10,"Hands on the wheel. Look at the road ahead and hold still.",none
+talk1,talk,15,"Keep watching the road and talk to an imaginary passenger.",none
+mirror_rear,glance,1.5,"Quick check of the rear view mirror.",none
+mirror_left,glance,1.5,"Quick check of the left mirror.",none
+cluster,glance,1,"Glance down at the speedometer.",none
+mirror_right,glance,1.5,"Quick check of the right mirror.",none
+radio,glance,1.5,"Quick glance at the radio.",none
+talk2,talk,20,"Talk again, laugh if you like, keep watching the road.",none
+blink,talk,20,"Just drive. Blink and move naturally.",none
+mirror_rear2,glance,2,"Rear view mirror again.",none
+end,end,0,"End of the normal driving take. Stop recording.",none

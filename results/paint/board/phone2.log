@@ -1,0 +1,4 @@
+0:00:00.007268435    27 0xaaab1fc2a680 WARN               vadisplay gstvadisplay.c:401:gst_va_display_initialize:<vadisplaydrm0> vaInitialize: unknown libva error
+   14.88 s  ALERT distraction
+test-data/phone2.mp4: 396 frames, 4.68 s, 84.5 FPS end to end (governor schedutil), overlay render 2.9 ms/frame, 1 alerts -> results/paint/phone2.mp4
+YOLOX labels (boxes over all frames): chair 628, couch 486, person 396, car 234, cell.phone 125, tv 108, handbag 35

@@ -1,0 +1,8 @@
+# 2026-12-15T05:44:53Z disk use of the setup on the IQ-9075
+# cmd: docker image ls --format "{{.Repository}}:{{.Tag}} {{.Size}}"
+artifacts.codelinaro.org/iot-solutions-microservices/qimsdk-python:latest 3.99GB
+# cmd: du -sh ~/Downloads/qimsdk_samples ~/projects/dragonwing-driver-monitoring/models
+691M	/home/ubuntu/Downloads/qimsdk_samples
+220K	/home/ubuntu/projects/dragonwing-driver-monitoring/models
+# cmd: du -sb ~/Downloads/qimsdk_samples
+723739370	/home/ubuntu/Downloads/qimsdk_samples

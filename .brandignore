@@ -1,0 +1,15 @@
+# Working check sheets (safe zone, crop checks): never published
+media/dmd/checks/
+# The nine-driver montage is a wall of tiles, each its own camera: each tile may carry its own
+# alert chip, which check-brand --strict counts as extra chips. The brand skill (States) makes
+# "Multi-camera walls and desk panels" the exception to one solid chip per footage frame.
+media/dmd/v3-drivers-4x3.mp4
+media/dmd/v3-drivers-4x5.mp4
+media/dmd/v3-drivers-9x16.mp4
+media/dmd/v3-drivers.gif
+# the diagram's inputs: clean DMD frames, alert crops, the board photo and its grounds (images/src/how-it-works*.html)
+images/src/assets/
+# the storyboard sheet: internal, never published
+media/storyboard/
+# The film's last shots draw the car's screen as the brand's solid alert card (#B21820, 2 px red frame: States, "Diagram card"); nothing on the footage is filled.
+media/explainer-*.mp4  rule:state-fill  # the drawn car screen is a diagram's alert card, not a fill on footage

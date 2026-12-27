@@ -1,0 +1,3 @@
+# 2026-12-09T10:13:41Z IMSDK runtime=cpu (single-threaded, output comparison only) vs NPU on test-data/sample03_6s.mp4
+test-data/sample03_6s.mp4: 144 frames at 1920x1080, pipeline 3.15 s (45.8 FPS, NPU, smoke grade) -> results/bench/diff_npu.csv
+test-data/sample03_6s.mp4: 144 frames at 1920x1080, pipeline 812.73 s (0.2 FPS, CPU, smoke grade) -> results/bench/diff_cpu.csv

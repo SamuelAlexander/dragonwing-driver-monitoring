@@ -1,0 +1,6 @@
+pitch_gate_deg,closures,microsleep_fired,recall,false_microsleeps,false_during_phone_use,no_drowsiness_hours,false_per_hour
+4,67,28,0.4179,4,4,1.93,2.07
+8,67,38,0.5672,17,16,1.93,8.81
+12,67,49,0.7313,21,20,1.93,10.88
+16,67,55,0.8209,27,25,1.93,13.99
+20,67,55,0.8209,27,25,1.93,13.99

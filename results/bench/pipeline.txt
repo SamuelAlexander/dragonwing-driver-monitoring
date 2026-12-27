@@ -1,0 +1,13 @@
+# 2026-12-09T10:11:00Z full pipeline on test-data/sample03_420.mp4, governor performance, QIM SDK 2.1 container
+# cmd: python3 scripts/dms_app.py test-data/sample03_420.mp4 results/bench/pipe --name one-core_1 
+test-data/sample03_420.mp4: 3201 frames, 24.75 s, 129.3 FPS end to end (smoke grade), overlay render 3.7 ms/frame, 8 alerts -> results/bench/pipe/one-core_1.mp4
+# cmd: python3 scripts/dms_app.py test-data/sample03_420.mp4 results/bench/pipe --name one-core_2 
+test-data/sample03_420.mp4: 3201 frames, 24.66 s, 129.8 FPS end to end (smoke grade), overlay render 3.6 ms/frame, 8 alerts -> results/bench/pipe/one-core_2.mp4
+# cmd: python3 scripts/dms_app.py test-data/sample03_420.mp4 results/bench/pipe --name one-core_3 
+test-data/sample03_420.mp4: 3201 frames, 24.77 s, 129.3 FPS end to end (smoke grade), overlay render 3.7 ms/frame, 8 alerts -> results/bench/pipe/one-core_3.mp4
+# cmd: python3 scripts/dms_app.py test-data/sample03_420.mp4 results/bench/pipe --name split-cores_1 --split-cores
+test-data/sample03_420.mp4: 3201 frames, 24.55 s, 130.4 FPS end to end (smoke grade), overlay render 3.5 ms/frame, 8 alerts -> results/bench/pipe/split-cores_1.mp4
+# cmd: python3 scripts/dms_app.py test-data/sample03_420.mp4 results/bench/pipe --name split-cores_2 --split-cores
+test-data/sample03_420.mp4: 3201 frames, 24.92 s, 128.4 FPS end to end (smoke grade), overlay render 3.6 ms/frame, 8 alerts -> results/bench/pipe/split-cores_2.mp4
+# cmd: python3 scripts/dms_app.py test-data/sample03_420.mp4 results/bench/pipe --name split-cores_3 --split-cores
+test-data/sample03_420.mp4: 3201 frames, 24.95 s, 128.3 FPS end to end (smoke grade), overlay render 3.6 ms/frame, 8 alerts -> results/bench/pipe/split-cores_3.mp4

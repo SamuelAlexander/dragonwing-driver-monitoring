@@ -1,0 +1,25 @@
+what,t_s,runup_yaw_median_deg,runup_yaw_min_deg,alert_yaw_deg
+false_distraction_alert,16.26,42.4,31.8,31.8
+false_distraction_alert,20.6,37.1,31.8,37.1
+false_distraction_alert,48.59,58.2,42.4,42.4
+false_distraction_alert,76.41,42.4,37.1,47.6
+false_distraction_alert,81.05,47.6,31.8,52.9
+false_distraction_alert,85.11,37.1,26.5,37.1
+false_distraction_alert,91.06,42.4,31.8,68.8
+false_distraction_alert,111.73,42.4,26.5,31.8
+false_distraction_alert,164.75,37.1,21.2,37.1
+false_distraction_alert,168.65,52.9,42.4,58.2
+false_distraction_alert,175.6,37.1,31.8,37.1
+false_distraction_alert,182.49,42.4,31.8,42.4
+false_distraction_alert,190.73,37.1,21.2,21.2
+false_distraction_alert,208.8,52.9,31.8,58.2
+false_distraction_alert,243.95,47.6,31.8,58.2
+false_distraction_alert,293.95,47.6,21.2,21.2
+false_distraction_alert,300.07,52.9,26.5,52.9
+false_distraction_alert,314.21,37.1,31.8,37.1
+false_distraction_alert,324.97,42.4,31.8,58.2
+false_distraction_alert,399.03,52.9,37.1,52.9
+false_distraction_alert,406.08,47.6,31.8,47.6
+false_distraction_alert,410.99,29.1,15.9,42.4
+runup_median_range,,29.1 to 58.2,,
+video_window_yaw_max,13.37,,,47.6

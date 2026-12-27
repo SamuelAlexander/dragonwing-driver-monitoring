@@ -1,0 +1,26 @@
+}
+eyes       n=   7898 acc 0.992 prec 0.992 rec 0.958
+eyes_rules n=   7898 acc 0.987 prec 0.996 rec 0.921
+road       n=      0 acc 0.000 prec None rec None
+phone      n=      0 acc 0.000 prec None rec None
+yawn       n=  10767 acc 0.921 prec 1.0 rec 0.332
+}
+eyes       n=  57397 acc 0.988 prec 0.983 rec 0.923
+eyes_rules n=  57404 acc 0.943 prec 0.996 rec 0.569
+road       n= 200568 acc 0.777 prec 0.449 rec 0.525
+phone      n= 147624 acc 0.798 prec 0.995 rec 0.592
+yawn       n=  77283 acc 0.897 prec 0.995 rec 0.289
+}
+eyes       n=  57397 acc 0.988 prec 0.983 rec 0.923
+eyes_rules n=  57404 acc 0.952 prec 0.991 rec 0.644
+road       n= 200568 acc 0.777 prec 0.449 rec 0.525
+phone      n= 147624 acc 0.798 prec 0.995 rec 0.592
+yawn       n=  77283 acc 0.897 prec 0.995 rec 0.289
+{'pitch_gate_deg': 4, 'closures': 67, 'microsleep_fired': 28, 'recall': 0.4179, 'false_microsleeps': 4, 'no_drowsiness_hours': np.float64(1.93), 'false_per_hour': np.float64(2.07)}
+{'pitch_gate_deg': 8, 'closures': 67, 'microsleep_fired': 38, 'recall': 0.5672, 'false_microsleeps': 17, 'no_drowsiness_hours': np.float64(1.93), 'false_per_hour': np.float64(8.81)}
+{'pitch_gate_deg': 12, 'closures': 67, 'microsleep_fired': 49, 'recall': 0.7313, 'false_microsleeps': 21, 'no_drowsiness_hours': np.float64(1.93), 'false_per_hour': np.float64(10.88)}
+{'pitch_gate_deg': 16, 'closures': 67, 'microsleep_fired': 55, 'recall': 0.8209, 'false_microsleeps': 27, 'no_drowsiness_hours': np.float64(1.93), 'false_per_hour': np.float64(13.99)}
+{'pitch_gate_deg': 20, 'closures': 67, 'microsleep_fired': 55, 'recall': 0.8209, 'false_microsleeps': 27, 'no_drowsiness_hours': np.float64(1.93), 'false_per_hour': np.float64(13.99)}
+results/visuals/dmd-eyes-per-driver.png
+results/visuals/dmd-alerts.png
+results/visuals/dmd-pitch-gate.png

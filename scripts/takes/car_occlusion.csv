@@ -1,0 +1,11 @@
+id,kind,hold_s,prompt,expect
+calib,calibrate,10,"Sunglasses on. Hands on the wheel, look at the road and hold still.",eyes_unavailable
+g_normal,talk,20,"With sunglasses on, drive normally and talk.",none
+g_closed,eyes_closed,4,"Close your eyes behind the sunglasses until the low beep.",none
+g_win,head_away,5,"Turn your head to the driver side window.",long_distraction
+g_lap,phone_lap,15,"Phone in your lap, read it until the low beep.",phone
+g_off,glasses_off,5,"Take the sunglasses off and look at the road.",none
+cap_on,cap_on,5,"Put the cap on, peak forward, and look at the road.",none
+c_ms,eyes_closed,2.5,"With the cap on, close your eyes until the low beep.",microsleep
+c_win,head_away,5,"With the cap on, turn to the driver side window.",long_distraction
+end,end,0,"Cap off. End of the take. Stop recording.",none

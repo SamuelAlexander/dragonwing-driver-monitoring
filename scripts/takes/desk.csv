@@ -1,0 +1,17 @@
+id,kind,hold_s,prompt,expect
+calib,calibrate,10,"Sit as if driving. Look at the road, straight past the camera.",none
+talk,talk,12,"Keep looking at the road and say a sentence out loud, like talking to a passenger.",none
+mirror,glance,1.5,"Quick check of the rear view mirror, then back.",none
+ms1,eyes_closed,2.5,"Next, close your eyes until the low beep.",microsleep
+sl1,eyes_closed,7,"Next, close your eyes for a long time, until the low beep.",sleep+unresponsive
+ld_side,head_away,5,"Next, turn your head to the driver side window.",long_distraction
+ld_center,head_away,5,"Next, turn your head to the radio in the middle.",long_distraction
+lap,head_away,5,"Next, look down at your lap, no phone.",long_distraction
+ph_ear,phone_ear,15,"Pick up your phone. Hold it to your ear and talk, until the low beep.",phone
+ph_lap,phone_lap,15,"Hold your phone in your lap and read it, until the low beep.",phone
+yawn1,yawn,4,"Next, a big yawn.",yawn
+yawn2,yawn,4,Another big yawn.,yawn
+glasses,glasses_on,8,Put your sunglasses on and look at the road.,eyes_unavailable
+g_closed,eyes_closed,4,"With sunglasses on, close your eyes until the low beep.",none
+g_side,head_away,5,"With sunglasses on, turn your head to the driver side window.",long_distraction
+end,end,0,"Take the sunglasses off. That's the end, stop recording.",none
