@@ -96,11 +96,11 @@ Then, on the board:
 1. Install Docker and the MQTT broker:
 
    ```bash
-   sudo apt install docker.io mosquitto mosquitto-clients git curl
+   sudo apt update && sudo apt install docker.io mosquitto mosquitto-clients git curl
    sudo usermod -aG docker $USER    # log in again to apply
    ```
 
-2. Add Qualcomm's device and environment files for the IQ-9075, which tell Docker what the container may use (NPU, GPU, video codec). They come from [Qualcomm's Docker page for this version](https://imsdkdocs.qualcomm.com/archives/2.0.0/advanced/docker). The server limits how fast you can download (HTTP 429): `--retry 5` tries five more times, and `-f` stops curl from saving the error page as the file. If a line still ends with error 429, wait a minute and run it again.
+2. Add Qualcomm's device and environment files for the IQ-9075, which tell Docker what the container may use (NPU, GPU, video codec). They come from [Qualcomm's Docker page for this version](https://imsdkdocs.qualcomm.com/archives/2.0.0/advanced/docker). The server limits how fast you can download (HTTP 429): `--retry 5` tries five more times, and `-f` stops curl from saving the error page as the file. If a line still ends with error 429, wait a few minutes and run it again.
 
    ```bash
    sudo mkdir -p /etc/cdi /etc/docker/env
@@ -129,7 +129,7 @@ Then, on the board:
    ./scripts/start_container.sh
    ```
 
-You should see `started dms21`. The script pins IMSDK 2.1.0, the image I tested. The `latest` tag moved to 2.2.0 on 23 December 2026, and I haven't run this app on it.
+You should see `started dms21`. After a reboot, `docker start dms21` brings it back. The script pins IMSDK 2.1.0, the image I tested. The `latest` tag moved to 2.2.0 on 23 December 2026, and I haven't run this app on it.
 
 ## Step 3: run it on the NPU
 
@@ -170,7 +170,7 @@ That is all that leaves the app: a time, a kind and a text, never a picture. A d
 
 ## Step 5: try it on yourself
 
-Sit down in front of a phone camera, **not in a moving car**. Look ahead for the first 10 s, then turn your head to the side for four, or close your eyes for two with your head level. On your computer, convert the recording (this needs `ffmpeg`) and copy it over, with your board's user name and address in the second line:
+Sit down in front of a phone held sideways, **not in a moving car**. Look ahead for the first 10 s, then turn your head to the side for four, or close your eyes for two with your head level. On your computer, convert the recording (this needs `ffmpeg`) and copy it over, with your board's user name and address in the second line:
 
 ```bash
 scripts/prep_take.sh my_face.mov my_face.mp4
@@ -293,7 +293,7 @@ Fast is no use if the NPU sees something else, so I ran the same 6-second clip o
 - **Other limits:** every field of `Config` in `scripts/driver_state.py`. Try them with `replay.py` first; no board needed.
 - **Eyes that move without the head:** my [gaze guide](https://github.com/SamuelAlexander/dragonwing-gaze-attention) estimates where the eyes look. This one asks whether the driver is awake, watching the road and off the phone.
 - **Night:** production driver monitors use an infrared camera with its own light. That is the first thing I would change.
-- **A test of your own:** `scripts/make_cue_track.py` makes a spoken script with beeps for a **parked** car (it needs a Mac for the voice), `find_cues.py` finds the beeps in the recording, and `evaluate.py` scores every alert against the time you labeled. I built them for a test I haven't run.
+- **A test of your own:** `scripts/make_cue_track.py` makes a spoken script with beeps for a **parked** car (it needs a Mac for the voice), `find_cues.py` finds the beeps in the recording, and `evaluate.py` scores every alert against the time you labeled. The first two need `ffmpeg`, `find_cues.py` also `numpy`. I built them for a test I haven't run.
 
 ## What's in here
 
