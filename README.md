@@ -100,7 +100,7 @@ Then, on the board:
    sudo usermod -aG docker $USER    # log in again to apply
    ```
 
-2. Add Qualcomm's device and environment files for the IQ-9075, which tell Docker what the container may use (NPU, GPU, video codec). They come from [Qualcomm's Docker page for this version](https://imsdkdocs.qualcomm.com/archives/2.0.0/advanced/docker). The server limits how fast you can download (HTTP 429): `--retry` keeps trying, and `-f` stops curl from saving the error page as the file.
+2. Add Qualcomm's device and environment files for the IQ-9075, which tell Docker what the container may use (NPU, GPU, video codec). They come from [Qualcomm's Docker page for this version](https://imsdkdocs.qualcomm.com/archives/2.0.0/advanced/docker). The server limits how fast you can download (HTTP 429): `--retry 5` tries five more times, and `-f` stops curl from saving the error page as the file. If a line still ends with error 429, wait a minute and run it again.
 
    ```bash
    sudo mkdir -p /etc/cdi /etc/docker/env
@@ -186,7 +186,7 @@ docker exec -w /home/qimsdk/dms dms21 python3 scripts/dms_app.py samples/my_face
 
 The video with the overlay is `results/my_face/my_face.mp4`.
 
-> **Gotcha:** if you skip `prep_take.sh` and `qtdemux` stops with "not-linked", the file is the reason. The hardware decoder takes 8-bit 4:2:0 H.264 only, and most phones record HEVC, HDR or 10-bit.
+> **Gotcha:** if you skip `prep_take.sh` and the app stops with "Your GStreamer installation is missing a plug-in" or "not-linked", the file is the reason. You don't need to install anything. The hardware decoder takes 8-bit 4:2:0 H.264 only, and most phones record HEVC, HDR or 10-bit.
 
 This is what a real driver looks like to the app, acting drowsy in a real car:
 
