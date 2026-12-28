@@ -96,7 +96,7 @@ Then, on the board:
 1. Install Docker and the MQTT broker:
 
    ```bash
-   sudo apt update && sudo apt install docker.io mosquitto mosquitto-clients git curl
+   sudo apt update && sudo apt install docker.io qcom-fastrpc1 mosquitto mosquitto-clients git curl
    sudo usermod -aG docker $USER    # log in again to apply
    ```
 
