@@ -87,7 +87,7 @@ The alert moves to 13.96 s. `--set` takes any field of `Config` in `scripts/driv
 
 ## Step 2: set up the board
 
-Flash and set up the board with [Qualcomm's guide](https://dragonwingdocs.qualcomm.com/Ubuntu/devices/iq9075-evk/set-up-the-device) if you haven't yet. You need about 6 GB of free disk: the container takes 4.0 GB and Qualcomm's sample models 0.7 GB.
+Flash and set up the board with [Qualcomm's guide](https://dragonwingdocs.qualcomm.com/Ubuntu/devices/iq9075-evk/set-up-the-device) if you haven't yet. You need about 6 GB of free disk: the container takes 4.0 GB and Qualcomm's sample models 0.78 GB.
 
 ![The Dragonwing IQ-9075 evaluation kit, a blue box with a clear lid, switched on, on a wooden desk](images/board.jpg)
 

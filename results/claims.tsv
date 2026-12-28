@@ -8,9 +8,9 @@ microsleep_s	1.5 s	config	scripts/driver_state.py	microsleep_s: float = 1.5	the 
 unresp_s	6.0 s	config	scripts/driver_state.py	unresponsive_eyes_s: float = 6.0	eyes closed this long: unresponsive
 phone_s	10 s	config	scripts/driver_state.py	phone_accum_s: float = 10.0	phone in view this long
 phone_win	30 s	config	scripts/driver_state.py	phone_window_s: float = 30.0	within this window
-disk	6 GB	derived	results/setup/disk.log	-	image 3.99 GB + samples 0.72 GB = 4.7 GB measured, plus room for Pillow, test videos and results
+disk	6 GB	derived	results/setup/disk.log	-	image 3.99 GB + samples 0.78 GB = 4.8 GB, plus room for Pillow, test videos and results
 img	4.0 GB	measured	results/setup/disk.log	qimsdk-python:latest 3.99GB	docker image ls on the board, 2026-12-15
-samples	0.7 GB	derived	results/setup/disk.log	-	du -sb ~/Downloads/qimsdk_samples: 723,739,370 bytes = 0.72 GB, 2026-12-15
+samples	0.78 GB	estimate	-	-	du -sb of a fresh download, 27 Dec 2026: 778,294,265 bytes, no log here (15 Dec: 723,739,370 bytes, results/setup/disk.log)
 basis	212 KB	derived	-	-	944 + 178,832 + 31,952 bytes for meanFace, shapeBasis and blendShape .npy from AI Hub's public assets = 211,728 bytes
 npu_ms	9.15 ms	derived	results/bench/bench_log.csv	-	sum of the four npu rows at the default clock: 1.769 + 0.598 + 1.646 + 5.135 = 9.148 (bench_models.py)
 cpu_ms	86.26 ms	derived	results/bench/bench_log.csv	-	sum of the four cpu rows, 8 threads: 6.128 + 1.055 + 39.38 + 39.697 = 86.26 (bench_models.py)
